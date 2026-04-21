@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Generator</title>
+</head>
+<body>
+    <h2>🍳 Recipe Generator</h2>
+
+    <form method="post">
+        <input type="text" name="ingredients" placeholder="Enter ingredients">
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if results is not none %}
+        <h3>Results:</h3>
+        {% for i, row in results.iterrows() %}
+            <p><b>{{row['title']}}</b>: {{row['ingredients']}}</p>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
